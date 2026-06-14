@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juni's Magical Birthday Journey</title><style>
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Quicksand',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e8,#ffeef7,#fff8fc);
+height:100vh;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:25px;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+font-size:3rem;
+color:#ff4f93;
+margin-bottom:15px;
+}
+
+h2{
+color:#7b5c77;
+}
+
+.card{
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 40px rgba(255,100,160,.15);
+max-width:800px;
+}
+
+.btn{
+padding:14px 30px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:18px;
+margin:10px;
+transition:.3s;
+}
+
+.yes{
+background:#ff4f93;
+color:white;
+}
+
+.no{
+background:white;
+color:#ff4f93;
+position:relative;
+}
+
+.bunny{
+font-size:90px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-15px);}
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+.balloon{
+width:90px;
+height:120px;
+border-radius:50%;
+position:relative;
+cursor:pointer;
+margin:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:35px;
+color:white;
+font-weight:bold;
+box-shadow:
+inset -10px -10px 20px rgba(0,0,0,.15),
+inset 10px 10px 20px rgba(255,255,255,.4),
+0 10px 20px rgba(0,0,0,.2);
+animation:floatBalloon 3s ease-in-out infinite;
+}
+
+.balloon:after{
+content:'';
+position:absolute;
+bottom:-25px;
+width:2px;
+height:30px;
+background:#777;
+}
+
+@keyframes floatBalloon{
+50%{
+transform:translateY(-15px);
+}
+}
+
+#balloonContainer{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+max-width:900px;
+}
+
+.message{
+margin-top:20px;
+padding:15px;
+background:white;
+border-radius:20px;
+color:#ff4f93;
+font-weight:bold;
+font-size:20px;
+display:none;
+}
+
+.cake{
+font-size:170px;
+cursor:pointer;
+animation:bounce 2s infinite;
+}
+
+.gift{
+font-size:170px;
+cursor:pointer;
+animation:bounce 2s infinite;
+}
+
+#giftText{
+display:none;
+font-size:22px;
+line-height:1.8;
+color:#7b5c77;
+}
+
+</style></head>
+<body><div class="screen active" id="screen1"><div class="bunny">🐰</div><div class="card"><h1>Hello Juni 🌷</h1><h2>
+Today isn't an ordinary day...
+<br><br>
+It's a magical day made especially for you ✨
+</h2><br><button class="btn yes" onclick="showScreen(2)">
+YES 💖
+</button><button class="btn no" id="noBtn">
+NO 🙈
+</button></div></div>
+<div class="screen" id="screen2">
+
+<div class="bunny">🐰</div>
+
+<div class="card">
+
+<h1>Balloon Garden 🎈</h1>
+
+<h2>
+Each balloon hides something special...
+</h2>
+
+<br>
+
+<div id="balloonContainer"></div>
+
+<div class="message" id="balloonMsg"></div>
+
+</div>
+
+</div>
+
+<div class="screen" id="screen3">
+
+<div class="bunny">🐰</div>
+
+<div class="card">
+
+<h1>Make A Wish ✨</h1>
+
+<h2>
+Tap the birthday cake and make your wish 🎂
+</h2>
+
+<br>
+
+<div class="cake" onclick="showScreen(4)">
+🎂
+</div>
+
+</div>
+
+</div>
+
+<div class="screen" id="screen4">
+
+<div class="bunny">🐰</div>
+
+<div class="card">
+
+<h1>🎉 HAPPY BIRTHDAY JUNI 🎉</h1>
+
+<h2>
+Today the whole world celebrates YOU 💖
+</h2>
+
+<br>
+
+<div style="font-size:40px;">
+🌸 ✨ 🧸 🐰 💖 🎀 🌷 ✨
+</div>
+
+<br>
+
+<button class="btn yes" onclick="startLetter()">
+Open Special Letter 💌
+</button>
+
+</div>
+
+</div>
+
+<div class="screen" id="screen5">
+
+<div class="card">
+
+<h1>💌 A Letter For Juni</h1>
+
+<div id="letterText"
+style="
+font-size:20px;
+line-height:1.8;
+color:#6b5b6b;
+text-align:left;
+white-space:pre-wrap;
+">
+</div>
+
+<br>
+
+<button class="btn yes" onclick="showScreen(6)">
+Final Surprise 🎁
+</button>
+
+</div>
+
+</div>
+
+<div class="screen" id="screen6">
+
+<div class="bunny">🐰</div>
+
+<div class="card">
+
+<h1>One Last Surprise...</h1>
+
+<div class="gift" onclick="openGift()">
+🎁
+</div>
+
+<div id="giftText">
+
+<br>
+
+💖
+
+<br><br>
+
+Out of all the birthdays in the world...
+
+<br><br>
+
+There was only one I wanted to celebrate today.
+
+<br><br>
+
+Yours. 🌷
+
+<br><br>
+
+Happy Birthday Juni 💖
+
+<br><br>
+
+With warm wishes,
+
+<br><br>
+
+🌹 Kaustubh
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+function showScreen(num){
+
+document.querySelectorAll('.screen')
+.forEach(s=>s.classList.remove('active'));
+
+document.getElementById(
+'screen'+num
+).classList.add('active');
+
+}
+
+const noBtn =
+document.getElementById('noBtn');
+
+function escapeButton(){
+
+const x =
+Math.random()*300-150;
+
+const y =
+Math.random()*200-100;
+
+noBtn.style.transform=
+`translate(${x}px,${y}px)`;
+
+}
+
+noBtn.addEventListener(
+'mouseover',
+escapeButton
+);
+
+noBtn.addEventListener(
+'touchstart',
+function(e){
+
+e.preventDefault();
+
+escapeButton();
+
+}
+);
+
+const compliments = [
+
+"🌷 You have a beautiful smile.",
+
+"🐰 You are adorable.",
+
+"✨ You are amazing.",
+
+"🌸 You are kind.",
+
+"🧸 You make people happy.",
+
+"🌷 You are special.",
+
+"🌟 You brighten people's days.",
+
+"💕 You deserve happiness.",
+
+"🎀 You are one of a kind.",
+
+"❤️ Today is all about YOU."
+
+];
+
+let popped = 0;
+
+const balloonBox =
+document.getElementById(
+'balloonContainer'
+);
+
+compliments.forEach((text,index)=>{
+
+let balloon =
+document.createElement('div');
+
+balloon.className='balloon';
+
+balloon.style.background=
+`hsl(${index*36},85%,65%)`;
+
+balloon.innerHTML='🎈';
+
+balloon.onclick=function(){
+
+this.style.transform=
+'scale(1.4)';
+
+setTimeout(()=>{
+this.remove();
+},200);
+
+const msg =
+document.getElementById(
+'balloonMsg'
+);
+
+msg.style.display='block';
+
+msg.innerHTML=text;
+
+popped++;
+
+if(popped===10){
+
+setTimeout(()=>{
+
+showScreen(3);
+
+},2500);
+
+}
+
+};
+
+balloonBox.appendChild(
+balloon
+);
+
+});
+
+function startLetter(){
+
+showScreen(5);
+
+const text =
+
+`Dear Juni 🌷
+
+Today is a reminder that the world became a little brighter on 15 July.
+
+Some people make ordinary moments feel special without even realizing it.
+
+Their kindness stays in memories.
+
+Their smile makes people smile too.
+
+Their presence brings warmth and comfort.
+
+You happen to be one of those people.
+
+So on your birthday, I simply wish you endless happiness, beautiful memories, and countless reasons to smile.
+
+May this year become one of the happiest chapters of your life.
+
+Happy Birthday Juni 🌷`;
+
+let i=0;
+
+const box =
+document.getElementById(
+'letterText'
+);
+
+box.innerHTML='';
+
+const typing =
+setInterval(()=>{
+
+box.innerHTML +=
+text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+
+clearInterval(
+typing
+);
+
+}
+
+},35);
+
+}
+
+function openGift(){
+
+document.getElementById(
+'giftText'
+).style.display='block';
+
+for(let i=0;i<60;i++){
+
+let heart =
+document.createElement(
+'div'
+);
+
+heart.className='heart';
+
+heart.innerHTML='💖';
+
+heart.style.left=
+Math.random()*100+'vw';
+
+heart.style.fontSize=
+(15+Math.random()*25)+'px';
+
+heart.style.animationDuration=
+(3+Math.random()*5)+'s';
+
+document.body.appendChild(
+heart
+);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},7000);
+
+}
+
+}
+
+setInterval(()=>{
+
+let heart =
+document.createElement(
+'div'
+);
+
+heart.className='heart';
+
+heart.innerHTML='✨';
+
+heart.style.left=
+Math.random()*100+'vw';
+
+heart.style.fontSize=
+(15+Math.random()*20)+'px';
+
+document.body.appendChild(
+heart
+);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},6000);
+
+},800);
+
+</script>
+
+</body>
+</html>
